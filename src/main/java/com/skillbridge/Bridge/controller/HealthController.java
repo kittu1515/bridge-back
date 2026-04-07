@@ -16,4 +16,10 @@ public class HealthController {
             "message", "Bridge backend is running. Use the frontend at http://localhost:5173"
         ));
     }
+
+    /** Render / load balancers often default to /healthz */
+    @GetMapping("/healthz")
+    public ResponseEntity<Map<String, String>> healthz() {
+        return ResponseEntity.ok(Map.of("status", "ok"));
+    }
 }

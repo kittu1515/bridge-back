@@ -46,7 +46,7 @@ public class SecurityConfig {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/actuator/**", "/error").permitAll()
+                .requestMatchers("/", "/healthz", "/actuator/**", "/error").permitAll()
                 .requestMatchers("/api/**").authenticated()
                 .anyRequest().authenticated()
             )
